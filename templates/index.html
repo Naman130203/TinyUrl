@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔗 URL Shortener</h1>
+            <p>Shorten your long URLs instantly</p>
+        </header>
+
+        <main>
+            <div class="shortener-form">
+                <div class="input-group">
+                    <input type="url" id="urlInput" placeholder="Enter your long URL here..." required>
+                    <button id="shortenBtn">Shorten</button>
+                </div>
+            </div>
+
+            <div id="result" class="result hidden">
+                <div class="result-content">
+                    <h3>✅ URL Shortened Successfully!</h3>
+                    <div class="url-display">
+                        <label>Short URL:</label>
+                        <div class="url-copy">
+                            <input type="text" id="shortUrl" readonly>
+                            <button id="copyBtn">Copy</button>
+                        </div>
+                    </div>
+                    <div class="original-url">
+                        <label>Original URL:</label>
+                        <span id="originalUrl"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="error" class="error hidden">
+                <span id="errorMessage"></span>
+            </div>
+
+            <div class="stats">
+                <h3>📊 Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalUrls">0</span>
+                        <span class="stat-label">Total URLs</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-urls">
+                <h3>🕐 Recent URLs</h3>
+                <div id="recentList" class="url-list">
+                    <!-- Recent URLs will be populated here -->
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Made with ❤️ using Flask & Modern CSS</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
